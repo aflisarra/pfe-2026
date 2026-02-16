@@ -5,6 +5,16 @@ import { map } from 'rxjs/operators'
 import type { User } from '@/app/helpers/fake-backend'
 import { CookieService } from 'ngx-cookie-service'
 
+interface AuthResponse {
+  message: string
+  token: string
+  user: {
+    id: string
+    username: string
+    email: string
+  }
+}
+
 @Injectable({ providedIn: 'root' })
 export class AuthenticationService {
   user: User | null = null
@@ -13,11 +23,12 @@ export class AuthenticationService {
   private cookieService = inject(CookieService)
   private readonly API_URL = 'http://localhost:3000/api/auth'
 
+  // eslint-disable-next-line @angular-eslint/prefer-inject
   constructor(private http: HttpClient) {}
 
   login(email: string, password: string) {
     console.log('📱 AuthService.login() - Appel API:', `${this.API_URL}/login`);
-    return this.http.post<any>(`${this.API_URL}/login`, { email, password }).pipe(
+    return this.http.post<AuthResponse>(`${this.API_URL}/login`, { email, password }).pipe(
       map((response) => {
         console.log('✅ Réponse du backend reçue:', response);
         if (response && response.token) {
@@ -36,7 +47,7 @@ export class AuthenticationService {
   }
 
   register(username: string, email: string, password: string, confirmPassword: string) {
-    return this.http.post<any>(`${this.API_URL}/register`, { 
+    return this.http.post<AuthResponse>(`${this.API_URL}/register`, { 
       username, 
       email, 
       password, 

@@ -11,7 +11,7 @@ import { Observable, of, throwError } from 'rxjs'
 import { delay, mergeMap, materialize, dematerialize } from 'rxjs/operators'
 
 export type User = {
-  id?: number
+  id?: number | string
   username?: string
   password?: string
   firstName?: string

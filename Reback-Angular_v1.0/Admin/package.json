@@ -7,7 +7,9 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "format": "prettier --write src/**/*.{ts,html}"
+    "format": "prettier --write src/**/*.{ts,html}",
+    "lint": "ng lint",
+    "lint:styles": "stylelint \"src/**/*.{css,scss}\""
   },
   "private": true,
   "dependencies": {
@@ -77,13 +79,19 @@
     "@angular/compiler-cli": "^19.0.0",
     "@angular/localize": "^19.0.0",
     "@types/jasmine": "~5.1.0",
+    "angular-eslint": "21.0.1",
+    "eslint": "^9.39.1",
     "jasmine-core": "~5.1.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "stylelint": "^17.3.0",
+    "stylelint-config-standard": "^40.0.0",
+    "stylelint-config-standard-scss": "^17.0.0",
     "typescript": "~5.8.3",
+    "typescript-eslint": "8.46.4",
     "vite": "^6.2.5"
   }
 }

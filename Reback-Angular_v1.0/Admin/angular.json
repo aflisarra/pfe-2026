@@ -50,7 +50,16 @@
               "jsvectormap/dist/maps/canada.js",
               "jsvectormap/dist/maps/iraq.js",
               "jsvectormap/dist/maps/spain.js",
-              "dropzone","deepmerge","can-use-dom","choices.js","gumshoejs","quill-delta","apexcharts","dayjs","moment","sweetalert2"
+              "dropzone",
+              "deepmerge",
+              "can-use-dom",
+              "choices.js",
+              "gumshoejs",
+              "quill-delta",
+              "apexcharts",
+              "dayjs",
+              "moment",
+              "sweetalert2"
             ],
             "stylePreprocessorOptions": {
               "sass": {
@@ -81,10 +90,10 @@
               "optimization": {
                 "scripts": true,
                 "styles": {
-                    "minify": true,
-                    "inlineCritical": false
+                  "minify": true,
+                  "inlineCritical": false
                 }
-            }
+              }
             },
             "development": {
               "optimization": false,
@@ -130,11 +139,23 @@
             ],
             "scripts": []
           }
+        },
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html"
+            ]
+          }
         }
       }
     }
   },
   "cli": {
-    "analytics": false
+    "analytics": false,
+    "schematicCollections": [
+      "angular-eslint"
+    ]
   }
 }
